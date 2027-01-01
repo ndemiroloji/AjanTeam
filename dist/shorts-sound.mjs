@@ -29,3 +29,12 @@ export async function mixSound(task,voice,{bed=true,Context=globalThis.OfflineAu
  return ctx.startRendering();
 }
 export function wavBlob(buffer){const d=buffer.getChannelData(0),out=new DataView(new ArrayBuffer(44+d.length*2)),text=(at,s)=>[...s].forEach((c,i)=>out.setUint8(at+i,c.charCodeAt(0)));text(0,'RIFF');out.setUint32(4,36+d.length*2,true);text(8,'WAVEfmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,1,true);out.setUint32(24,buffer.sampleRate,true);out.setUint32(28,buffer.sampleRate*2,true);out.setUint16(32,2,true);out.setUint16(34,16,true);text(36,'data');out.setUint32(40,d.length*2,true);for(let i=0;i<d.length;i++)out.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Blob([out.buffer],{type:'audio/wav'})}
+// Tarayıcı kaydı WebM dosyasına toplam süreyi yazmaz; oynatıcıda süre ve ileri sarma için Info bölümüne eklenir.
+export function withDuration(bytes,seconds){
+ const at=(()=>{for(let i=0;i<Math.min(bytes.length-5,4096);i++)if(bytes[i]===0x15&&bytes[i+1]===0x49&&bytes[i+2]===0xa9&&bytes[i+3]===0x66)return i+4;return -1})();if(at<0)return bytes;
+ let length=1,mask=0x80;while(length<9&&!(bytes[at]&mask)){mask>>=1;length++}if(length>8)return bytes;let size=bytes[at]&(mask-1);for(let i=1;i<length;i++)size=size*256+bytes[at+i];
+ const body=at+length,end=body+size;if(end>bytes.length)return bytes;for(let i=body;i<end-1;i++)if(bytes[i]===0x44&&bytes[i+1]===0x89)return bytes;
+ const extra=new Uint8Array(11);extra.set([0x44,0x89,0x88]);new DataView(extra.buffer).setFloat64(3,seconds*1000);
+ const next=size+11,head=new Uint8Array([0x10|(next>>>24&15),next>>>16&255,next>>>8&255,next&255]),out=new Uint8Array(at+4+next+bytes.length-end);
+ out.set(bytes.subarray(0,at));out.set(head,at);out.set(extra,at+4);out.set(bytes.subarray(body),at+15);return out;
+}
