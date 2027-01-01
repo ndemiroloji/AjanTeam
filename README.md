@@ -1,2 +1,42 @@
-# AjanTeam
-Video Creator With Claude
+# Ajans Team / Shorts Ofisi 4.5 — taşınabilir tam paket
+
+## Hemen başlat
+
+1. ZIP'e sağ tıklayıp **Tümünü ayıkla** seç. Uygulamayı ZIP'in içinden çalıştırma.
+2. Çıkan **Ajans-Team** klasörünü yazılabilir bir konuma koy. Örnek: Masaüstü.
+3. **Baslat.cmd** dosyasına çift tıkla. Model açıldıktan sonra ofis tarayıcıda açılır.
+4. Başlatıcı penceresini açık tut. Tarayıcı açılmazsa pencerede yazan yerel adresi aç.
+
+Windows 64 bit için hazırlanmıştır. Node.js, Ollama motoru ve qwen2.5:1.5b modeli pakettedir; ayrıca Node/npm/model kurulumu gerekmez. Varsayılan metin üretimi yereldir ve API anahtarı istemez. Küçük modelin yanıt kalitesi ve hızı donanıma bağlıdır; CPU üzerinde aşamalar zaman alabilir. En az 8 GB RAM ve arşivi açmak için yaklaşık 4 GB boş alan önerilir.
+
+## Paket içeriği
+
+- Güncel uygulamanın kaynak kodu, arayüzü, kullanım belgesi ve otomatik testleri.
+- Taşınabilir Node.js, Ollama motoru, CPU/GPU çalışma kitaplıkları ve yerel model.
+- Mevcut Shorts kayıtları/sohbetleri/kanal ayarları: **data/shorts**.
+- Mevcut üretim raporları, ses ve videolar: **outputs/shorts**.
+- Üçüncü taraf lisans bildirimleri: **licenses** ve motorun kendi lisans dosyaları.
+
+Kayıtlar da devredildiği için bu ZIP'i alan kişi mevcut Shorts kayıtlarını görebilir. Tam yedek için **data/shorts** ve **outputs/shorts** birlikte saklanmalıdır. JSON yedeği tek başına medya içermez.
+
+## Ses ve video
+
+Seslendirme Windows'ta kurulu, uygun dildeki System.Speech sesini kullanır. Türkçe/İngilizce ses yoksa sessiz taslak üretir; düzenleyiciye ses dosyası eklenebilir. İşletim sisteminin ses paketleri bu ZIP'in içinde değildir. **Baslat.cmd --check** mevcut sesleri ve paket dosyalarını kontrol eder.
+
+Video, tarayıcıdaki Canvas ile WebM olarak kaydedilir. Chrome veya Edge'de ofis sekmesi açık ve görünür kalmalıdır. Ses oynatma izni için sayfaya bir kez tıklamak gerekebilir. YouTube'a yükleme ve sonuç/analitik girişi manueldir. Özel yapay görüntü/video üretimi bağlı değildir.
+
+## Bağlantı ve kapatma
+
+Başlatıcı, arayüz için 4173–4183; yerel motor için 11435–11450 aralığında boş bir loopback portu seçer. Kurulu başka Ollama'yı kullanmaz; kendi model klasörünü açar. Başlatıcı kapanırken yalnız kendi başlattığı motoru durdurur. Groq yalnız Ayarlar'dan isteğe bağlı olarak alıcının kendi anahtarıyla açılır. Kişisel bulut anahtarı pakete eklenmemiştir.
+
+Metin modeli internet olmadan çalışabilir; Nova'nın dış kaynak taraması ve isteğe bağlı Groq bağlantısı internet ister. Daha büyük model seçenekleri ayrıca indirilmedikçe hazır sayılmaz; paketteki varsayılan modeli kullan.
+
+## Sorun giderme ve geliştirme
+
+- Açılış sorunu varsa klasör içinde **Baslat.cmd --check** çalıştır.
+- Tüm model/UI portları doluysa diğer Ajans Team pencerelerini kapatıp yeniden aç.
+- Klasörü Program Files gibi yazma izni gerektiren bir konuma koyma.
+- Geliştirici testleri: klasör içinde **runtime\node\node.exe --test test/*.test.mjs**.
+- Ayrıntılı üretim akışı: **KULLANIM.md**.
+
+Eski sürüm arşivleri, Git/OpenAI çalışma bilgileri, QA ekran görüntüleri, geçici dosyalar, günlükler, eski kripto ofisi arşivi, tekrar eden Ollama ZIP'i ve ses yanıt önbellekleri bu devir paketinden çıkarıldı.

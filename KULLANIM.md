@@ -1,0 +1,46 @@
+# Shorts Ofisi 4.5 kullanımı
+
+## Açılış
+
+Baslat.cmd çalıştır. Varsayılan yerel Ollama modeli anahtar istemez. Node.js ve model motoru bu pakettedir; ayrıca kurulum gerekmez. Adres başlatıcıda gösterilir (varsayılan http://127.0.0.1:4173/). Başlatıcı açık kalmalıdır. Taşınabilir başlatıcı sabit sürümü çalıştırır; devam eden işte tamamlanan aşamalar korunur.
+
+Yayımlanan site arayüzü gösterir; kişisel kayıtların ve model işlemleri yerel sunucudadır. Site bilgisayarına uzaktan bağlanmaz. Codex bağlantısı eklenmedi. Metin modeli bilgisayarda çalışır; seslendirme uygun Windows sesiyle yerelde denenir; ücretli sağlayıcıya otomatik geçiş yapılmaz.
+
+## Otomatik üretim
+
+Mira → Otomatik üretim hattı bölümünde süreç izlenir. Arda video fikrini kendisi seçer, gerçek Üretimler kaydı açar ve işi sıraya koyar. Mira yalnız Shorts prodüksiyonundaki görevleri kurar: müdür Arda; fikir/kanca Ada; senaryo Atlas; animasyon Selin; ses/altyazı Deniz; kalite Luna; tempo Bora; kurgu/yayın paketi Efe. API servislerine göre oluşturulan eski kaynak uzmanları aktif kadrodan çıkarılmış, önceki çalışmaları arşivde korunmuştur.
+
+Ayarlar → Kanal profilindeki niş, hedef izleyici, dil ve üslup otomatik briefte kullanılır. Niş boşsa genel izleyiciye özgün kısa hikâyeler ve günlük pratik fikirler seçilir; bir API'nin adına göre uzay/kitap gibi alanlara sapılmaz. Gerçek trend taraması iddia edilmez.
+
+Akış komut beklemez: fikir → senaryo/yayın paketi → animasyon → tempo kontrolü → gerekiyorsa bir senaryo revizyonu → ses → gerçek WebM dosyası. Aynı anda tek aktif otomatik üretim vardır. Kaliteden geçmeyen içerik video hazır sayılmaz. Üretim, Mira ekranından ve Üretimler listesinden açılabilir.
+
+Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi sınırı yoktur. Mira'dan değiştirilebilir. Bu sınır token/ücret bütçesi değildir; sağlayıcı tekrarları ayrıca istek yapabilir. Tamamlanmamış aşamalar kota sonrasında otomatik sürdürülür. Otomatik üretimi duraklat yeni işleri durdurur; tekrar açıldığında mevcut iş korunur. Hatalar sınırlı tekrar edilir, dosya olmayan iş hazır işaretlenmez.
+
+## Gerçek ses ve video
+
+Ses uygun dilde kurulu Windows sesiyle yerel olarak istenir. Uygun yerel ses yoksa hata kaydedilir; video sessiz TASLAK olarak işaretlenir. Ses varmış gibi gösterilmez. Ses dosyası WAV olarak saklanır.
+
+Animasyon, tarayıcıdaki ortak Canvas renderer ile 1080×1920 WebM olarak kaydedilir. Ofis sekmesi açık ve görünür olmalıdır. Kodlama gerçek video süresi kadar sürer. Browser kapalı/gizliyse kayıt bekler veya yeniden sıraya girer; metin/ses aşamaları sunucuda devam eder. Birden çok sekme aynı kaydı üstlenmesin diye süreli render oturumu kullanılır. Ses oynatma yetkisi gerekiyorsa ofise bir kez tıklamak yeterlidir.
+
+Dosya oluşunca Mira ve Dikey video ekranlarında indirme bağlantısı çıkar. Önizleme üretmek ile gerçekten kaydedilmiş dosya farklıdır; Mira teslim sayacı yalnız dosya sunucuya kaydedildiğinde artar. Ses süresi kayıt süresine uydurulur; otomatik kelime zamanlaması yaklaşık sahne zamanlarıdır.
+
+2D karakter, kinetik tipografi, görselli kurgu; kaydırma/yumuşak geçiş/yakınlaşma desteklenir. Hazır vektör nesneler sahne anahtar kelimeleriyle seçilir; özel yapay görüntü/film üretimi değildir. Kullanıcı görsel/ses ekleyerek elle video oluşturmayı da sürdürebilir.
+
+## Elle üretim ve kayıt yönetimi
+
+Yeni video ile kendi briefini oluşturabilirsin. Senaryo düzenleme, SRT, seslendirme metni, Markdown/JSON ve yayın metni dışa aktarımları vardır. Sil kaydı çöp kutusuna taşır; Çöp kutusu → Geri al ile geri yüklenir. Çalışan işi önce durdur. Sohbete sil yazmak kayıt değiştirmez.
+
+Takvim, sonuçlar ve YouTube yayınlama manueldir. Otomatik YouTube yüklemesi veya kanal analitiği bağlı değildir. Yayın öncesi kaynakları, ses/görsel haklarını ve kadrajı kontrol et.
+
+## Nova
+
+Nova hazır ücretsiz adaptörleri 15 dakikada, topluluk dizinini 12 saatte kontrol eder. Otomatik tarama model kullanmaz. Wikipedia/NASA/Crossref/Open Library yalnız kaynak arama araçlarıdır; bunların varlığı kendi başına bir model ajanı işe alma gerekçesi değildir. Yeni adaylar anahtar, kullanım koşulu ve adaptör incelemesi bekler.
+
+## Veri ve yedek
+
+Ana veriler data/shorts/office.json ve önceki sağlam .bak içindedir. Müdür/işe alım geçmişi workforce.json, Nova durumu nova.json içindedir. Üretim dosyaları outputs/shorts/<kimlik>/voice.wav ve video.webm yollarına yazılır. Tam yedek için data/shorts ile outputs/shorts klasörlerini birlikte sakla; uygulamanın JSON yedeği medya dosyalarını içermez.
+
+Bu devir paketi güncel Shorts kayıtlarını ve medya dosyalarını içerir. Eski kripto arşivi ve çalışma günlükleri çıkarılmıştır. Kişisel bulut anahtarları pakete eklenmemiştir.
+
+
+Yerel kurulum ve donanım sınırları için README.md dosyasına bak. Ayarlar ekranı motor ve seçili modelin kurulu olup olmadığını gösterir. Bulut modeli kendi kendine devreye girmez.

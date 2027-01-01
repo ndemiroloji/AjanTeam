@@ -1,0 +1,4 @@
+Node-LICENSE.txt: https://raw.githubusercontent.com/nodejs/node/v26.12.1/LICENSE
+Ollama-LICENSE.txt: https://raw.githubusercontent.com/ollama/ollama/v0.40.16/LICENSE
+Qwen2.5 lisansı, paketteki modelin image.license katmanından kopyalandı.
+Ollama kitaplıklarının ek lisansları: outputs/ollama/runtime/lib/ollama/*LICENSE*

@@ -1,0 +1,13 @@
+.env
+.env.*
+node_modules/
+
+# Kisisel kayitlar, medya ve yerel model/motor dosyalari
+data/
+outputs/
+runtime/
+DOSYA-KONTROL-SHA256.txt
+.claude/
+
+*.tmp
+*.log
