@@ -70,7 +70,7 @@ try {
     $taskEnvironmentToSet = @(
         'AI_PROVIDER', 'OLLAMA_MODEL', 'OLLAMA_HOST', 'OLLAMA_MODELS', 'OLLAMA_NO_CLOUD',
         'OLLAMA_NUM_PARALLEL', 'OLLAMA_MAX_LOADED_MODELS', 'OFFICE_OLLAMA_PORT',
-        'OFFICE_OPEN_BROWSER', 'OFFICE_DATA_DIR', 'PORT'
+        'OFFICE_OPEN_BROWSER', 'OFFICE_DATA_DIR', 'OFFICE_CAN_RESTART', 'PORT'
     )
     $taskInheritedOllamaNames = @([System.Environment]::GetEnvironmentVariables('Process').Keys | Where-Object { [string]$_ -like 'OLLAMA_*' })
     $taskManagedNames = @($taskEnvironmentToClear + $taskEnvironmentToSet + $taskInheritedOllamaNames | Select-Object -Unique)
@@ -135,6 +135,7 @@ try {
         $env:OFFICE_DATA_DIR = Join-Path $taskAppDirectory 'data\shorts'
         $env:OFFICE_OPEN_BROWSER = if ($NoBrowser) { '0' } else { '1' }
         $env:PORT = [string]$taskUiPort
+        $env:OFFICE_CAN_RESTART = '1'
         $env:NO_PROXY = '127.0.0.1,localhost'
 
         Write-Host 'Yerel model motoru aciliyor. API anahtari gerekmez.'
@@ -160,7 +161,12 @@ try {
         Write-Host ('Ofis adresi: http://127.0.0.1:' + $taskUiPort + '/')
         Write-Host 'Bu pencereyi acik tut. Durdurmak icin Ctrl+C.'
         Write-Host 'Video kaydi icin Chrome veya Edge sekmesini acik ve gorunur tut.'
-        & $taskNodePath (Join-Path $taskAppDirectory 'server.mjs')
+        # Exit code 42: the in-app update finished, open the new version on the same address.
+        do {
+            & $taskNodePath (Join-Path $taskAppDirectory 'server.mjs')
+            $taskRestart = $LASTEXITCODE -eq 42
+            if ($taskRestart) { Write-Host 'Program guncellendi, yeniden aciliyor.' }
+        } while ($taskRestart)
         if ($LASTEXITCODE -ne 0) { throw ('Ofis sunucusu durdu. Cikis kodu: ' + $LASTEXITCODE) }
     }
 } catch {

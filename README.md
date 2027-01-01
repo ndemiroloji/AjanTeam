@@ -1,4 +1,4 @@
-# Ajans Team / Shorts Ofisi 4.9 — taşınabilir tam paket
+# Ajans Team / Shorts Ofisi 4.10 — taşınabilir tam paket
 
 ## Hemen başlat
 
