@@ -1,4 +1,4 @@
-# Shorts Ofisi 4.10 kullanımı
+# Shorts Ofisi 4.11 kullanımı
 
 ## Açılış
 
