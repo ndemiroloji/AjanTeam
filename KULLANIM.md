@@ -1,4 +1,4 @@
-# Shorts Ofisi 4.13 kullanımı
+# Shorts Ofisi 4.14 kullanımı
 
 ## Açılış
 
@@ -44,3 +44,7 @@ Bu devir paketi güncel Shorts kayıtlarını ve medya dosyalarını içerir. Es
 
 
 Yerel kurulum ve donanım sınırları için README.md dosyasına bak. Ayarlar ekranı motor ve seçili modelin kurulu olup olmadığını gösterir. Bulut modeli kendi kendine devreye girmez.
+
+## Hikâye yazarı (isteğe bağlı)
+
+Ayarlar → Hikâye yazarı bölümüne ücretsiz bir Gemini anahtarı girilirse hikâyeleri ve fikirleri Gemini yazar; kontrol, yayın metni ve sohbet ana bağlantıda kalır. Anahtar kaydedilmeden önce sınanır, Windows hesabına bağlı şifreyle yalnız bu bilgisayarda saklanır. Anahtar girilmezse program eskisi gibi çalışır. Google, ücretsiz katmanda yazılanları ürünlerini geliştirmek için kullanabilir.

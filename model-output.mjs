@@ -9,6 +9,9 @@ export const PUBLISH_SCHEMA=object({titles:list(text),description:text,hashtags:
 export const RETENTION_SCHEMA=object({approved:{type:'boolean'},summary:text,issues:list(text)});
 
 const words=s=>String(s).toLocaleLowerCase('tr').match(/[\p{L}\p{N}]+/gu)||[];
+// Modeller ara sıra başka dilden kelime karıştırıyor; Türkçede olmayan harf taşıyan ilk kelimeyi bulur.
+export const foreignWord=text=>(String(text).match(/[\p{L}\p{M}]+/gu)||[]).find(w=>/[^a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ]/u.test(w));
+export function checkTurkish(script){const bad=foreignWord([script.title,script.voiceover,...script.scenes.map(s=>s.onScreen)].join(' '));if(bad)throw Error('Metinde Türkçe olmayan bir kelime var: "'+bad+'". Her kelimeyi Türkçe yaz.');return script}
 export const minimumWords=duration=>Math.ceil(duration*1.2);
 
 // Sahne metinleri sağlam ama zamanlar tutarsızsa süre, metin uzunluğuna göre paylaştırılır.

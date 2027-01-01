@@ -1,6 +1,10 @@
 import {LOCAL_OLLAMA_URL} from './local-endpoint.mjs';
 export const GEMINI_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
 // İlk model varsayılandır ve senaryoyu yazar; ikincisi kontrol/yayın gibi hafif işlerde kendi ayrı kotasını kullanır.
+export const WRITER_MODEL='gemini-3.8-flash';
+export const writerConfig=key=>({provider:'gemini',key,model:WRITER_MODEL,minIntervalMs:6000,maxRetries:2,timeoutMs:120000});
+// Hikâye ve fikir yazımı ayrı bir modele verilebilir; kalan bütün işler ana sağlayıcıda kalır.
+export function withWriter(main,writer){const pick=o=>o?.writer&&writer()||main,ask=(instructions,input,options={})=>pick(options)(instructions,input,options);ask.modelFor=options=>pick(options).modelFor(options);ask.status=main.status;return ask}
 export const GROQ_MODELS=['openai/gpt-oss-120b','openai/gpt-oss-20b','qwen/qwen3.8-27b'];
 export const quotaError=until=>Object.assign(Error('API kotası doldu (429). Yaklaşık '+Math.max(1,Math.ceil((until-Date.now())/60000))+' dakika bekle; tamamlanan aşamalar korunur. Ücretli sağlayıcıya geçilmedi.'),{code:'QUOTA',retryAt:until});
 export const OLLAMA_MODELS=['qwen2.5:1.5b','qwen2.5:7b','llama3.2:3b'];
@@ -24,7 +28,7 @@ export function createResponder(config,fetchImpl=fetch){
   const contents=typeof input==='string'?[{role:'user',parts:[{text:input}]}]:input.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
   const url=chat?(local?LOCAL_OLLAMA_URL+'/v1/chat/completions':'https://api.groq.com/openai/v1/chat/completions'):gemini?`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(config.model)}:generateContent`:'https://api.openai.com/v1/responses';
   const format=options.schema?{type:'json_schema',json_schema:{name:'cikti',strict:true,schema:options.schema}}:{type:'json_object'};
-  const body=chat?{model,messages:[{role:'system',content:instructions},...(typeof input==='string'?[{role:'user',content:input}]:input)],stream:false,...(!local&&model.startsWith('openai/gpt-oss-')?{reasoning_effort:options.effort||'low'}:!local&&model.startsWith('qwen/')?{reasoning_effort:options.effort||'none'}:{}),max_tokens:options.maxOutputTokens??1800,...(options.json?{response_format:format}:{})}:gemini?{system_instruction:{parts:[{text:instructions}]},contents,generationConfig:{...(config.model==='gemini-3.8-flash'?{thinkingConfig:{thinkingLevel:'low'}}:{}),maxOutputTokens:options.maxOutputTokens??1800,...(options.json?{responseMimeType:'application/json'}:{})}}:{model:config.model,store:false,instructions,input,max_output_tokens:options.maxOutputTokens??1800};
+  const body=chat?{model,messages:[{role:'system',content:instructions},...(typeof input==='string'?[{role:'user',content:input}]:input)],stream:false,...(!local&&model.startsWith('openai/gpt-oss-')?{reasoning_effort:options.effort||'low'}:!local&&model.startsWith('qwen/')?{reasoning_effort:options.effort||'none'}:{}),max_tokens:options.maxOutputTokens??1800,...(options.json?{response_format:format}:{})}:gemini?{system_instruction:{parts:[{text:instructions}]},contents,generationConfig:{...(config.model==='gemini-3.8-flash'?{thinkingConfig:{thinkingLevel:options.effort||'low'}}:{}),maxOutputTokens:(options.maxOutputTokens??1800)+(options.writer?12000:0),...(options.json?{responseMimeType:'application/json',...(options.schema?{responseJsonSchema:options.schema}:{})}:{})}}:{model:config.model,store:false,instructions,input,max_output_tokens:options.maxOutputTokens??1800};
   const maxRetries=options.maxRetries??config.maxRetries??2;
   health.error=null;
   for(let attempt=0;attempt<=maxRetries;attempt++){
