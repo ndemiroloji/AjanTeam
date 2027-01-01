@@ -31,7 +31,7 @@ Başlatıcı, arayüz için 4173–4183; yerel motor için 11435–11450 aralı�
 
 ## GitHub ve güncelleme
 
-Ana kaynak bu repodur. Kurulu klasörde **Guncelle.cmd** dosyasına çift tıklamak son sürümü çeker; kayıtlara ve videolara dokunmaz. Model, motor ve Node.js dosyaları (yaklaşık 3 GB), **data** ve **outputs** repoda yoktur; repo tek başına yeni bir bilgisayarda çalışmaz.
+Ana kaynak bu repodur. Programda **Ayarlar → Güncelle** düğmesi son sürümü çeker, açılıp açılmadığını dener ve programı kendisi yeniden açar. Yeni sürüm açılmazsa eskisine döner. Program kapalıyken **Guncelle.cmd** dosyasına çift tıklamak da son sürümü çeker. İkisi de kayıtlara ve videolara dokunmaz. Model, motor ve Node.js dosyaları (yaklaşık 3 GB), **data** ve **outputs** repoda yoktur; repo tek başına yeni bir bilgisayarda çalışmaz.
 
 Metin modeli internet olmadan çalışabilir; Nova'nın dış kaynak taraması ve isteğe bağlı Groq bağlantısı internet ister. Daha büyük model seçenekleri ayrıca indirilmedikçe hazır sayılmaz; paketteki varsayılan modeli kullan.
 
