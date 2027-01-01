@@ -16,7 +16,7 @@ export function phrasesOf(text,speaker){
 }
 const FILES=['motor/onnxruntime.dll','enpe/config.json','enpe/encoder.onnx','enpe/decoder_step.onnx','enpe/vocos_spec.onnx'];
 // Türkçe yapay ses: internetsiz, ayrı bir Node sürecinde çalışır. Her metin parçasının başlangıç ve bitişini döndürür.
-export function createTurkishVoice({directory,timeoutMs=170000}){
+export function createTurkishVoice({directory,timeoutMs=420000}){
  const available=()=>process.platform==='win32'&&process.arch==='x64'&&FILES.every(f=>existsSync(path.join(directory,f)));
  function speak({texts,output,sid=DEFAULT_VOICE,speakers=[],speed=PACE,signal}){
   return new Promise((resolve,reject)=>{const limit=AbortSignal.timeout(timeoutMs),fail=()=>reject(Error(limit.aborted?'Türkçe ses zamanında tamamlanamadı.':'Türkçe ses üretilemedi.'));
