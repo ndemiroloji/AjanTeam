@@ -1,5 +1,6 @@
 // Sürüm notları: en yeni sürüm en üstte. Repoya giden her güncelleme yeni sürüm numarası ve buraya sade Türkçe bir not alır.
 export const PATCH_NOTES=[
+ {version:'4.16.0',date:'1 Ocak 2027',title:'Sağlayıcı listesinde Gemini 3.8 Flash',changes:['Ayarlar’daki Sağlayıcı listesine Gemini 3.8 Flash eklendi. Seçip ücretsiz anahtarını bir kez girmen yeterli.','Groq ve Gemini anahtarları ayrı saklanıyor; aralarında geçerken yeniden girmek gerekmiyor.','Ayrı duran Hikâye yazarı bölümü kaldırıldı, yerini bu liste aldı.']},
  {version:'4.15.1',date:'1 Ocak 2027',title:'Açık sekmeler kendini yeniliyor',changes:['Program güncellenince başka tarayıcıda açık kalan sekmeler de yeni sürüme kendiliğinden geçiyor; eski sürümle video hazırlanmıyor.']},
  {version:'4.15.0',date:'1 Ocak 2027',title:'Videolar artık takılmıyor',changes:['Videolar canlı kaydedilmek yerine kare kare hazırlanıyor. Bilgisayar yoğunsa işlem uzar ama görüntü takılmaz.','Program açıldıktan sonra ses için ekrana bir kez tıklamak artık gerekmiyor.','Videoda ileri geri sarmak hızlandı.']},
  {version:'4.14.0',date:'1 Ocak 2027',title:'Ayrı hikâye yazarı',changes:['Ayarlar’a Hikâye yazarı bölümü eklendi: istersen hikâyeleri ve fikirleri Google Gemini yazar, kalan işler Groq’ta kalır. Anahtar girmezsen hiçbir şey değişmez.','İçine yabancı kelime karışan fikir ve senaryolar artık kabul edilmiyor.']},

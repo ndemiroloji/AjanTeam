@@ -1,4 +1,4 @@
-# Shorts Ofisi 4.15 kullanımı
+# Shorts Ofisi 4.16 kullanımı
 
 ## Açılış
 
@@ -14,7 +14,7 @@ Ayarlar → Kanal profilindeki niş, hedef izleyici, dil ve üslup otomatik brie
 
 Akış komut beklemez: fikir → senaryo/yayın paketi → animasyon → tempo kontrolü → gerekiyorsa bir senaryo revizyonu → ses → gerçek WebM dosyası. Aynı anda tek aktif otomatik üretim vardır. Kısa kalan, aynı cümleyi tekrarlayan veya yapısı bozuk senaryo videoya dönüşmeden en fazla iki kez yeniden yazdırılır. Hikâyeler 60, diğer türler 30 saniyedir. Kaliteden geçmeyen içerik video hazır sayılmaz. Üretim, Mira ekranından ve Üretimler listesinden açılabilir.
 
-Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi sınırı yoktur. Mira'dan değiştirilebilir. Bu sınır token/ücret bütçesi değildir; sağlayıcı tekrarları ayrıca istek yapabilir. Groq kotası dolarsa üretim bekler; tamamlanmamış aşamalar kota açılınca otomatik sürdürülür, yerel modele kendiliğinden geçilmez. Otomatik üretimi duraklat yeni işleri durdurur; tekrar açıldığında mevcut iş korunur. Hatalar sınırlı tekrar edilir, dosya olmayan iş hazır işaretlenmez.
+Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi sınırı yoktur. Mira'dan değiştirilebilir. Bu sınır token/ücret bütçesi değildir; sağlayıcı tekrarları ayrıca istek yapabilir. Bulut kotası dolarsa üretim bekler; tamamlanmamış aşamalar kota açılınca otomatik sürdürülür, yerel modele kendiliğinden geçilmez. Otomatik üretimi duraklat yeni işleri durdurur; tekrar açıldığında mevcut iş korunur. Hatalar sınırlı tekrar edilir, dosya olmayan iş hazır işaretlenmez.
 
 ## Gerçek ses ve video
 
@@ -45,6 +45,6 @@ Bu devir paketi güncel Shorts kayıtlarını ve medya dosyalarını içerir. Es
 
 Yerel kurulum ve donanım sınırları için README.md dosyasına bak. Ayarlar ekranı motor ve seçili modelin kurulu olup olmadığını gösterir. Bulut modeli kendi kendine devreye girmez.
 
-## Hikâye yazarı (isteğe bağlı)
+## Yapay zekâ sağlayıcısı
 
-Ayarlar → Hikâye yazarı bölümüne ücretsiz bir Gemini anahtarı girilirse hikâyeleri ve fikirleri Gemini yazar; kontrol, yayın metni ve sohbet ana bağlantıda kalır. Anahtar kaydedilmeden önce sınanır, Windows hesabına bağlı şifreyle yalnız bu bilgisayarda saklanır. Anahtar girilmezse program eskisi gibi çalışır. Google, ücretsiz katmanda yazılanları ürünlerini geliştirmek için kullanabilir.
+Ayarlar → Yapay zekâ bağlantısı → Sağlayıcı listesinde Gemini 3.8 Flash, Groq ve yerel Ollama bulunur. Gemini seçilince hikâye ve fikirleri Gemini 3.8 Flash, kontrol, yayın metni ve sohbet gibi hafif işleri Gemini 3.5 Flash-Lite yazar. Her sağlayıcının anahtarı ayrı ve şifreli saklanır; aralarında geçerken yeniden girmek gerekmez. Günlük ücretsiz kota dolarsa üretim bekler. Google, ücretsiz katmanda yazılanları ürünlerini geliştirmek için kullanabilir.

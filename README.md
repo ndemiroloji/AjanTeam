@@ -1,4 +1,4 @@
-# Ajans Team / Shorts Ofisi 4.15 — taşınabilir tam paket
+# Ajans Team / Shorts Ofisi 4.16 — taşınabilir tam paket
 
 ## Hemen başlat
 
@@ -27,13 +27,13 @@ Video, tarayıcıdaki Canvas ile WebM olarak kaydedilir. Chrome veya Edge'de ofi
 
 ## Bağlantı ve kapatma
 
-Başlatıcı, arayüz için 4173–4183; yerel motor için 11435–11450 aralığında boş bir loopback portu seçer. Kurulu başka Ollama'yı kullanmaz; kendi model klasörünü açar. Başlatıcı kapanırken yalnız kendi başlattığı motoru durdurur. Groq, Ayarlar'dan kullanıcının kendi anahtarıyla açılır ve Türkçe senaryo için önerilir. Anahtar bir kez girilir; Windows hesabına bağlı şifreyle yalnız o bilgisayarda (**data/shorts/baglanti.json**) saklanır, repoya ve JSON yedeğine girmez.
+Başlatıcı, arayüz için 4173–4183; yerel motor için 11435–11450 aralığında boş bir loopback portu seçer. Kurulu başka Ollama'yı kullanmaz; kendi model klasörünü açar. Başlatıcı kapanırken yalnız kendi başlattığı motoru durdurur. Gemini 3.8 Flash ve Groq, Ayarlar'dan kullanıcının kendi anahtarıyla açılır. Anahtar bir kez girilir; Windows hesabına bağlı şifreyle yalnız o bilgisayarda (**data/shorts/baglanti.json**) saklanır, repoya ve JSON yedeğine girmez.
 
 ## GitHub ve güncelleme
 
 Ana kaynak bu repodur. Programda **Ayarlar → Güncelle** düğmesi son sürümü çeker, açılıp açılmadığını dener ve programı kendisi yeniden açar. Yeni sürüm açılmazsa eskisine döner. Program kapalıyken **Guncelle.cmd** dosyasına çift tıklamak da son sürümü çeker. İkisi de kayıtlara ve videolara dokunmaz. Model, motor ve Node.js dosyaları (yaklaşık 3 GB), **data** ve **outputs** repoda yoktur; repo tek başına yeni bir bilgisayarda çalışmaz.
 
-Metin modeli internet olmadan çalışabilir; Nova'nın dış kaynak taraması ve isteğe bağlı Groq bağlantısı internet ister. Daha büyük model seçenekleri ayrıca indirilmedikçe hazır sayılmaz; paketteki varsayılan modeli kullan.
+Metin modeli internet olmadan çalışabilir; Nova'nın dış kaynak taraması ve isteğe bağlı Gemini veya Groq bağlantısı internet ister. Daha büyük model seçenekleri ayrıca indirilmedikçe hazır sayılmaz; paketteki varsayılan modeli kullan.
 
 ## Sorun giderme ve geliştirme
 
