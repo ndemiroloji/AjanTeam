@@ -1,4 +1,4 @@
-# Shorts Ofisi 4.5 kullanımı
+# Shorts Ofisi 4.6 kullanımı
 
 ## Açılış
 
@@ -12,9 +12,9 @@ Mira → Otomatik üretim hattı bölümünde süreç izlenir. Arda video fikrin
 
 Ayarlar → Kanal profilindeki niş, hedef izleyici, dil ve üslup otomatik briefte kullanılır. Niş boşsa genel izleyiciye özgün kısa hikâyeler ve günlük pratik fikirler seçilir; bir API'nin adına göre uzay/kitap gibi alanlara sapılmaz. Gerçek trend taraması iddia edilmez.
 
-Akış komut beklemez: fikir → senaryo/yayın paketi → animasyon → tempo kontrolü → gerekiyorsa bir senaryo revizyonu → ses → gerçek WebM dosyası. Aynı anda tek aktif otomatik üretim vardır. Kaliteden geçmeyen içerik video hazır sayılmaz. Üretim, Mira ekranından ve Üretimler listesinden açılabilir.
+Akış komut beklemez: fikir → senaryo/yayın paketi → animasyon → tempo kontrolü → gerekiyorsa bir senaryo revizyonu → ses → gerçek WebM dosyası. Aynı anda tek aktif otomatik üretim vardır. Kısa kalan, aynı cümleyi tekrarlayan veya yapısı bozuk senaryo videoya dönüşmeden en fazla iki kez yeniden yazdırılır. Hikâyeler 60, diğer türler 30 saniyedir. Kaliteden geçmeyen içerik video hazır sayılmaz. Üretim, Mira ekranından ve Üretimler listesinden açılabilir.
 
-Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi sınırı yoktur. Mira'dan değiştirilebilir. Bu sınır token/ücret bütçesi değildir; sağlayıcı tekrarları ayrıca istek yapabilir. Tamamlanmamış aşamalar kota sonrasında otomatik sürdürülür. Otomatik üretimi duraklat yeni işleri durdurur; tekrar açıldığında mevcut iş korunur. Hatalar sınırlı tekrar edilir, dosya olmayan iş hazır işaretlenmez.
+Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi sınırı yoktur. Mira'dan değiştirilebilir. Bu sınır token/ücret bütçesi değildir; sağlayıcı tekrarları ayrıca istek yapabilir. Groq kotası dolarsa üretim bekler; tamamlanmamış aşamalar kota açılınca otomatik sürdürülür, yerel modele kendiliğinden geçilmez. Otomatik üretimi duraklat yeni işleri durdurur; tekrar açıldığında mevcut iş korunur. Hatalar sınırlı tekrar edilir, dosya olmayan iş hazır işaretlenmez.
 
 ## Gerçek ses ve video
 

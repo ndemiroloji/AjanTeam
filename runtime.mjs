@@ -9,10 +9,13 @@ export async function createRuntime({directory,reports,run,respond,configured,mo
  async function persist(){state.revision=(state.revision||0)+1;if(test)return;try{await store.save(state);storageError=null}catch{storageError='Disk kaydı başarısız. Yedek indirip disk alanını kontrol et.';throw Error(storageError)}}
  if(!test)await persist();
  async function pump(){if(active||!queue.length)return;const t=queue.shift();active=t;t.status='Başlatılıyor';const controller=new AbortController();controllers.set(t.id,controller);try{await run(t,t.origin==='director'?automaticRespond:respond,undefined,persist,{signal:controller.signal})}catch(e){t.done=true;t.error=e.message;t.status='Görev durdu'}finally{controllers.delete(t.id);await persist().catch(()=>{});active=null;void pump()}}
- function enqueue(t){t.done=false;t.cancelRequested=false;delete t.error;t.status='Sırada';queue.push(t);void pump()}
+ function enqueue(t){t.done=false;t.cancelRequested=false;delete t.error;delete t.quotaUntil;t.status='Sırada';queue.push(t);void pump()}
  async function body(req,limit=60000){let text='';for await(const chunk of req){text+=chunk;if(Buffer.byteLength(text)>limit)throw Object.assign(Error('İstek boyutu sınırı aşıldı'),{status:413})}try{const data=JSON.parse(text);if(!data||typeof data!=='object'||Array.isArray(data))throw Error();return data}catch{throw Object.assign(Error('Geçersiz JSON nesnesi'),{status:400})}}
  const fail=(message,status=400)=>{throw Object.assign(Error(message),{status})};
  const runtime={
+  // Kota yüzünden bekleyen elle açılmış üretimler, kota açılınca kaldığı aşamadan sürer.
+  async resumeWaiting(now=Date.now()){const ready=state.tasks.filter(t=>t.quotaUntil<=now&&t.done&&t.progress<100&&t.origin!=='director'&&!t.deletedAt&&!t.archived&&!t.cancelRequested);if(!ready.length||!configured())return 0;let n=0;for(const t of ready){if(queue.length>=10)break;enqueue(t);n++}await persist();return n},
+  async setModel(value){state.settings.model=value;await persist()},
   async submitAutomatic(data,batchId){const old=state.tasks.find(t=>t.batchId===batchId);if(old)return old;const input=taskInput(data);if(queue.length>=10)throw Error('Üretim kuyruğu dolu.');const t={id:randomUUID(),...input,batchId,origin:'director',createdAt:Date.now(),mode:'live',status:'Sırada',states:Array(4).fill('Sırasını bekliyor'),progress:0,outputs:{},events:[],done:false};state.tasks.push(t);await persist();enqueue(t);return t},
   async resumeAutomatic(id){const t=state.tasks.find(t=>t.id===id&&t.origin==='director');if(!t||t.deletedAt||t.cancelRequested)throw Error('Üretim sürdürülemiyor.');if(t.done&&t.progress<100){enqueue(t);await persist()}return t},
   async updateAutomatic(id,patch){const t=state.tasks.find(t=>t.id===id);if(!t)throw Error('Üretim bulunamadı.');const previous=structuredClone(t);Object.assign(t,patch);try{await persist()}catch(e){for(const k of Object.keys(patch))if(!Object.hasOwn(previous,k))delete t[k];Object.assign(t,previous);throw e}return t},
@@ -82,5 +85,6 @@ export async function createRuntime({directory,reports,run,respond,configured,mo
    }finally{chatBusy=false}
   }
  };
+ if(!test){const timer=setInterval(()=>{void runtime.resumeWaiting().catch(()=>{})},15000);timer.unref?.()}
  return runtime;
 }
