@@ -10,7 +10,9 @@ export function validateScript(data,duration){if(!data||!str(data.title,100)||!A
 export function validatePublish(d){if(!d||!Array.isArray(d.titles)||d.titles.length<2||d.titles.length>5||d.titles.some(t=>!str(t,100))||!str(d.description,5000)||!Array.isArray(d.hashtags)||d.hashtags.length>12||d.hashtags.some(t=>!/^#?[\p{L}\p{N}_]{1,80}$/u.test(t))||!Array.isArray(d.checklist)||d.checklist.length<3||d.checklist.length>20||d.checklist.some(s=>!str(s,500)))throw Error('Yayın paketi eksik.');return {titles:d.titles,description:d.description,hashtags:d.hashtags.map(t=>t.startsWith('#')?t:'#'+t),checklist:d.checklist,pinnedComment:typeof d.pinnedComment==='string'?d.pinnedComment.slice(0,1000):'',musicNotes:typeof d.musicNotes==='string'?d.musicNotes.slice(0,2000):'',imagePrompts:Array.isArray(d.imagePrompts)?d.imagePrompts.filter(s=>str(s,2000)).slice(0,20):[]}}
 export function subtitleTime(t){const ms=Math.round(t*1000),h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(ms%1000).padStart(3,'0')}
 export function subtitles(script){return script.scenes.map((s,i)=>`${i+1}\n${subtitleTime(s.start)} --> ${subtitleTime(s.end)}\n${s.narration}`).join('\n\n')+'\n'}
-export const VOICES=[[0,'Kadın 1'],[1,'Kadın 2'],[2,'Kadın 3'],[3,'Kadın 4'],[4,'Kadın 5'],[5,'Erkek 1'],[6,'Erkek 2'],[7,'Erkek 3'],[8,'Erkek 4'],[9,'Erkek 5']];
+export const VOICES=[[0,'Erkek 1'],[1,'Erkek 2'],[2,'Erkek 3'],[3,'Erkek 4'],[4,'Erkek 5'],[5,'Kadın 1'],[6,'Kadın 2'],[7,'Kadın 3'],[8,'Kadın 4']];
+// Eski motorla yapılan kayıtların ses numarası yeni listeye uymaz; onlarda ilk ses seçili gelir.
+export const voiceSid=t=>t?.voice?.model==='enpe-tts'?t.voice.sid:undefined;
 // Senaryo seslendirmeden sonra değiştiyse eski ses kullanılmaz.
 export const voiceReady=t=>t?.voice?.status==='Hazır'&&(!t.voice.text||t.voice.text===t.script?.voiceover);
 // Sahne süreleri gerçek seslendirmeye uydurulur: altyazı ve görüntü sesle birlikte ilerler.
@@ -20,5 +22,5 @@ export const videoReady=t=>t?.render?.status==='Hazır';
 export const videoStale=t=>videoReady(t)&&Math.max(t.editedAt||0,t.voice?.createdAt||0)>(t.render.createdAt||0);
 export const videoUrl=t=>t.render.url+'?v='+(t.render.createdAt||0);
 export const AI_VOICE_NOTE='Bu videodaki seslendirme yapay zekâ ile üretilmiştir.';
-export function publishDescription(t){const text=t.publish?.description||'';return t.voice?.model==='supertonic-3'&&voiceReady(t)&&!text.includes(AI_VOICE_NOTE)?text+'\n\n'+AI_VOICE_NOTE:text}
+export function publishDescription(t){const text=t.publish?.description||'';return ['enpe-tts','supertonic-3'].includes(t.voice?.model)&&voiceReady(t)&&!text.includes(AI_VOICE_NOTE)?text+'\n\n'+AI_VOICE_NOTE:text}
 export function packageMarkdown(t){return `# ${t.script?.title||t.brief}\n\n${t.duration} sn · ${t.language} · 9:16 / 1080×1920\n\n${Object.entries(t.outputs||{}).map(([k,v])=>`## ${STAGES[k]||k}\n\n${v}`).join('\n\n')}${t.publish&&publishDescription(t)!==t.publish.description?'\n\n'+AI_VOICE_NOTE:''}\n\n## Yayın takibi\n${t.review?.stage||'Fikir'}\n${t.review?.notes||''}`}

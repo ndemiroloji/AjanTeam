@@ -2,3 +2,5 @@ Node-LICENSE.txt: https://raw.githubusercontent.com/nodejs/node/v26.12.1/LICENSE
 Ollama-LICENSE.txt: https://raw.githubusercontent.com/ollama/ollama/v0.40.16/LICENSE
 Qwen2.5 lisansı, paketteki modelin image.license katmanından kopyalandı.
 Ollama kitaplıklarının ek lisansları: outputs/ollama/runtime/lib/ollama/*LICENSE*
+Enpe AI TTS (ses modeli ve metin okuma kurallarının kaynağı, Apache-2.0): https://huggingface.co/Enpeai/enpe-ai-tts
+ONNX Runtime (MIT): https://github.com/microsoft/onnxruntime/blob/main/LICENSE

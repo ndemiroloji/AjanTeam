@@ -1,4 +1,4 @@
-# Shorts Ofisi 4.11 kullanımı
+# Shorts Ofisi 4.12 kullanımı
 
 ## Açılış
 
@@ -18,7 +18,7 @@ Varsayılan yeni üretim aralığı 30 dakika ve yerel modda saatlik model işi 
 
 ## Gerçek ses ve video
 
-Türkçe ses, bilgisayarda çalışan Supertonic 3 modeliyle internetsiz üretilir. Hikâyeyi aç → Dikey video → ses seç → **Sesli videoyu hazırla**. Video kaydedilince Üretimler ekranında **Sesli izle** düğmesi çıkar. Fon müziği ve efektleri program kendisi üretir; hazır kayıt kullanılmaz. Sahne süreleri ve altyazı gerçek sese göre ayarlanır; senaryoyu değiştirirsen yeniden seslendir. Yapay zekâ sesi kullanıldığında yayın açıklamasına bunu belirten cümle eklenir. Motor ve model **outputs/ses** klasöründedir ve GitHub'a yüklenmez. Bu klasör yoksa ses, uygun dilde kurulu Windows sesiyle istenir. Uygun yerel ses yoksa hata kaydedilir; video sessiz TASLAK olarak işaretlenir. Ses varmış gibi gösterilmez. Ses dosyası WAV olarak saklanır.
+Türkçe ses, bilgisayarda çalışan Enpe modeliyle internetsiz üretilir; 5 erkek, 4 kadın ses vardır. Hikâyeyi aç → Dikey video → ses seç → **Sesli videoyu hazırla**. Video kaydedilince Üretimler ekranında **Sesli izle** düğmesi çıkar. Fon müziği ve efektleri program kendisi üretir; hazır kayıt kullanılmaz. Sahne süreleri ve altyazı gerçek sese göre ayarlanır; senaryoyu değiştirirsen yeniden seslendir. Yapay zekâ sesi kullanıldığında yayın açıklamasına bunu belirten cümle eklenir. Motor ve model **outputs/ses** klasöründedir ve GitHub'a yüklenmez. Bu klasör yoksa ses, uygun dilde kurulu Windows sesiyle istenir. Uygun yerel ses yoksa hata kaydedilir; video sessiz TASLAK olarak işaretlenir. Ses varmış gibi gösterilmez. Ses dosyası WAV olarak saklanır.
 
 Animasyon, tarayıcıdaki ortak Canvas renderer ile 1080×1920 WebM olarak kaydedilir. Ofis sekmesi açık ve görünür olmalıdır. Kodlama gerçek video süresi kadar sürer. Browser kapalı/gizliyse kayıt bekler veya yeniden sıraya girer; metin/ses aşamaları sunucuda devam eder. Birden çok sekme aynı kaydı üstlenmesin diye süreli render oturumu kullanılır. Ses oynatma yetkisi gerekiyorsa ofise bir kez tıklamak yeterlidir.
 
