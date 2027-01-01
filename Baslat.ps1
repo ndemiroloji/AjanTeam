@@ -160,7 +160,7 @@ try {
 
         Write-Host ('Ofis adresi: http://127.0.0.1:' + $taskUiPort + '/')
         Write-Host 'Bu pencereyi acik tut. Durdurmak icin Ctrl+C.'
-        Write-Host 'Video kaydi icin Chrome veya Edge sekmesini acik ve gorunur tut.'
+        Write-Host 'Video kaydi icin Chrome veya Edge sekmesini acik tut.'
         # Exit code 42: the in-app update finished, open the new version on the same address.
         do {
             & $taskNodePath (Join-Path $taskAppDirectory 'server.mjs')
