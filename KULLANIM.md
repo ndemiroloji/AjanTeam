@@ -24,7 +24,7 @@ Animasyon, tarayıcıdaki ortak Canvas renderer ile 1080×1920 WebM olarak kayde
 
 Dosya oluşunca Mira ve Dikey video ekranlarında indirme bağlantısı çıkar. Önizleme üretmek ile gerçekten kaydedilmiş dosya farklıdır; Mira teslim sayacı yalnız dosya sunucuya kaydedildiğinde artar. Ses süresi kayıt süresine uydurulur; otomatik kelime zamanlaması yaklaşık sahne zamanlarıdır.
 
-2D karakter, kinetik tipografi, görselli kurgu; kaydırma/yumuşak geçiş/yakınlaşma desteklenir. Hazır vektör nesneler sahne anahtar kelimeleriyle seçilir (80'ler ve 90'lar için çevirmeli telefon, kapı, vitrin, bakkal tezgâhı, tüplü televizyon, kaset ve mektup vardır); özel yapay görüntü/film üretimi değildir. Kullanıcı görsel/ses ekleyerek elle video oluşturmayı da sürdürebilir.
+2D karakter, kinetik tipografi, görselli kurgu; kaydırma/yumuşak geçiş/yakınlaşma desteklenir. Hazır vektör nesneler sahne anahtar kelimeleriyle seçilir (80'ler ve 90'lar için çevirmeli telefon, kapı, vitrin, bakkal tezgâhı, tüplü televizyon, kaset, soba, radyo, ekmek, fincan, futbol topu ve fotoğraf makinesi gibi 30 nesne vardır); özel yapay görüntü/film üretimi değildir. Kullanıcı görsel/ses ekleyerek elle video oluşturmayı da sürdürebilir.
 
 ## Elle üretim ve kayıt yönetimi
 
