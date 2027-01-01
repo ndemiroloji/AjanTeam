@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs",
-    "check": "node --check server.mjs && node --check runtime.mjs && node --check shorts-pipeline.mjs && node --check dist/shorts-app.mjs && node --check dist/shorts-views.mjs && node --check dist/shorts-video.mjs && node --check dist/shorts-studio.mjs && node --check nova.mjs && node --check workforce.mjs && node --check dist/shorts-motion.mjs && node --check dist/shorts-props.mjs && node --check dist/shorts-sound.mjs && node --check dist/shorts-sets.mjs && node --check production-office.mjs && node --check media-production.mjs && node --check model-output.mjs && node --check script-rules.mjs && node --check connection-store.mjs && node --check dist/auto-render.mjs && node --check turkish-voice.mjs && node --check turkish-voice-worker.mjs",
+    "check": "node --check server.mjs && node --check runtime.mjs && node --check shorts-pipeline.mjs && node --check dist/shorts-app.mjs && node --check dist/shorts-views.mjs && node --check dist/shorts-video.mjs && node --check dist/shorts-studio.mjs && node --check nova.mjs && node --check workforce.mjs && node --check dist/shorts-motion.mjs && node --check dist/shorts-props.mjs && node --check dist/shorts-sound.mjs && node --check dist/shorts-sets.mjs && node --check dist/shorts-ticker.mjs && node --check production-office.mjs && node --check media-production.mjs && node --check model-output.mjs && node --check script-rules.mjs && node --check connection-store.mjs && node --check dist/auto-render.mjs && node --check turkish-voice.mjs && node --check turkish-voice-worker.mjs",
     "dev": "node --watch --watch-preserve-output server.mjs"
   },
   "version": "4.9.0"
