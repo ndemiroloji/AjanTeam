@@ -15,6 +15,10 @@ export const VOICES=[[0,'Kadın 1'],[1,'Kadın 2'],[2,'Kadın 3'],[3,'Kadın 4']
 export const voiceReady=t=>t?.voice?.status==='Hazır'&&(!t.voice.text||t.voice.text===t.script?.voiceover);
 // Sahne süreleri gerçek seslendirmeye uydurulur: altyazı ve görüntü sesle birlikte ilerler.
 export function voicedTask(t){const v=t?.voice;if(!voiceReady(t)||!v.text||v.segments?.length!==t.script.scenes.length)return t;return {...t,duration:v.segments.at(-1).end,script:{...t.script,scenes:t.script.scenes.map((s,i)=>({...s,...v.segments[i]}))}}}
+export const videoReady=t=>t?.render?.status==='Hazır';
+// Video kaydedildikten sonra senaryo veya ses değiştiyse kayıt eskidir.
+export const videoStale=t=>videoReady(t)&&Math.max(t.editedAt||0,t.voice?.createdAt||0)>(t.render.createdAt||0);
+export const videoUrl=t=>t.render.url+'?v='+(t.render.createdAt||0);
 export const AI_VOICE_NOTE='Bu videodaki seslendirme yapay zekâ ile üretilmiştir.';
 export function publishDescription(t){const text=t.publish?.description||'';return t.voice?.model==='supertonic-3'&&voiceReady(t)&&!text.includes(AI_VOICE_NOTE)?text+'\n\n'+AI_VOICE_NOTE:text}
 export function packageMarkdown(t){return `# ${t.script?.title||t.brief}\n\n${t.duration} sn · ${t.language} · 9:16 / 1080×1920\n\n${Object.entries(t.outputs||{}).map(([k,v])=>`## ${STAGES[k]||k}\n\n${v}`).join('\n\n')}${t.publish&&publishDescription(t)!==t.publish.description?'\n\n'+AI_VOICE_NOTE:''}\n\n## Yayın takibi\n${t.review?.stage||'Fikir'}\n${t.review?.notes||''}`}

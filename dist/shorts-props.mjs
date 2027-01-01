@@ -64,7 +64,6 @@ function letter(ctx,time){
  shape(ctx,[[-190,-20],[0,82],[190,-20],[190,150],[-190,150]],'#ead6ac');shape(ctx,[[-190,150],[0,42],[190,150]],'#e0c898');box(ctx,118,82,52,50,3,'#a8323a','#f3ead8');label(ctx,'PTT',144,114,18,'#f3ead8');
 }
 function lacePhone(ctx,time){
- box(ctx,-215,150,430,26,8,'#6f4528');for(const x of [-185,165])box(ctx,x,172,20,62,4,'#55331d');
  rotaryPhone(ctx,time*.12);
  ctx.fillStyle='#fbf6ea';ctx.beginPath();ctx.moveTo(-150,-128);ctx.quadraticCurveTo(0,-160,150,-128);ctx.lineTo(128,-20);for(let i=0;i<8;i++){const x=128-i*32;ctx.quadraticCurveTo(x-16,18+(i%2)*14,x-32,-20)}ctx.closePath();ctx.fill();
  for(let r=0;r<2;r++)for(let i=0;i<6;i++)disc(ctx,-100+i*40,-98+r*44,9,'#d9ccb4');
