@@ -1,4 +1,4 @@
-# Ajans Team / Shorts Ofisi 4.12 — taşınabilir tam paket
+# Ajans Team / Shorts Ofisi 4.13 — taşınabilir tam paket
 
 ## Hemen başlat
 
@@ -23,7 +23,7 @@ Kayıtlar da devredildiği için bu ZIP'i alan kişi mevcut Shorts kayıtların�
 
 Türkçe seslendirme **outputs/ses** klasöründeki [Enpe AI TTS](https://huggingface.co/Enpeai/enpe-ai-tts) modeliyle yerelde üretilir (Apache-2.0; eğitim verileri antalia-voice-corpus ve alania-tr-250h-24k CC BY 4.0, vocos MIT). Bu dosyalar depoda yoktur: modelin `onnx_studio` klasöründeki dört dosya **outputs/ses/enpe**, [ONNX Runtime](https://github.com/microsoft/onnxruntime/releases) paketindeki `onnxruntime.dll` **outputs/ses/motor** klasörüne konur. Bu klasör yoksa Windows'ta kurulu, uygun dildeki System.Speech sesi kullanılır. Türkçe/İngilizce ses yoksa sessiz taslak üretir; düzenleyiciye ses dosyası eklenebilir. İşletim sisteminin ses paketleri bu ZIP'in içinde değildir. **Baslat.cmd --check** mevcut sesleri ve paket dosyalarını kontrol eder.
 
-Video, tarayıcıdaki Canvas ile WebM olarak kaydedilir. Chrome veya Edge'de ofis sekmesi açık ve görünür kalmalıdır. Ses oynatma izni için sayfaya bir kez tıklamak gerekebilir. YouTube'a yükleme ve sonuç/analitik girişi manueldir. Özel yapay görüntü/video üretimi bağlı değildir.
+Video, tarayıcıdaki Canvas ile WebM olarak kaydedilir. Chrome veya Edge'de ofis sekmesi açık kalmalıdır; arkada kalsa da kayıt sürer. Ses oynatma izni için sayfaya bir kez tıklamak gerekebilir. YouTube'a yükleme ve sonuç/analitik girişi manueldir. Özel yapay görüntü/video üretimi bağlı değildir.
 
 ## Bağlantı ve kapatma
 

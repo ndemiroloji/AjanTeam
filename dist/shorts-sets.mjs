@@ -27,6 +27,8 @@ const BY_PROP={candle:'geceSalon',nightWindow:'geceSalon',quiltBed:'geceSalon',d
 const ROTATE=['antre','camonu','sabah','salon','mutfak'];
 // Önce görsel tarifteki mekân adı, sonra nesnenin doğal yeri, o da yoksa sırayla değişen mekân.
 export function setOf(scene,index,prop){const v=scene.visual.toLocaleLowerCase('tr');return WORDS.find(([,r])=>r.test(v))?.[0]||BY_PROP[prop]||ROTATE[index%ROTATE.length]}
+// Nesnesi çizilmemiş sahne yine de tarifteki mekânda geçer: "baba, salon".
+export function placeOf(scene){const rest=scene.visual.toLocaleLowerCase('tr').split(',').slice(1).join(',');return WORDS.find(([,r])=>r.test(rest))?.[0]||null}
 export function drawSet(ctx,time,name){SETS[name](ctx,time);fade(ctx,0,0,W,430,'#0b102099','#0b102000')}
 export const SET_NAMES=Object.keys(SETS);
 // Nesnenin durduğu yer: masa üstü, yer ya da duvar. bottom = çizimin alt kenarı.

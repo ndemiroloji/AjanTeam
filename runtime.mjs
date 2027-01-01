@@ -19,6 +19,10 @@ export async function createRuntime({directory,reports,run,respond,configured,mo
   async submitAutomatic(data,batchId){const old=state.tasks.find(t=>t.batchId===batchId);if(old)return old;const input=taskInput(data);if(queue.length>=10)throw Error('Üretim kuyruğu dolu.');const t={id:randomUUID(),...input,batchId,origin:'director',createdAt:Date.now(),mode:'live',status:'Sırada',states:Array(4).fill('Sırasını bekliyor'),progress:0,outputs:{},events:[],done:false};state.tasks.push(t);await persist();enqueue(t);return t},
   async resumeAutomatic(id){const t=state.tasks.find(t=>t.id===id&&t.origin==='director');if(!t||t.deletedAt||t.cancelRequested)throw Error('Üretim sürdürülemiyor.');if(t.done&&t.progress<100){enqueue(t);await persist()}return t},
   async updateAutomatic(id,patch){const t=state.tasks.find(t=>t.id===id);if(!t)throw Error('Üretim bulunamadı.');const previous=structuredClone(t);Object.assign(t,patch);try{await persist()}catch(e){for(const k of Object.keys(patch))if(!Object.hasOwn(previous,k))delete t[k];Object.assign(t,previous);throw e}return t},
+  // Ada'nın fikirleri kullanıcının havuzuna eklenir; üretime alınan fikir arşive geçer.
+  async changeIdeas(change){const w=state.workspace||{ideas:[],schedule:[],metrics:[],profile:{channel:'',niche:'',audience:'',language:'Türkçe',tone:''},revision:0},next={...w,ideas:change(w.ideas),revision:(w.revision||0)+1,updatedAt:Date.now()};if(!validWorkspace(next))throw Error('Fikir havuzu kaydedilemedi.');const previous=state.workspace;state.workspace=next;try{await persist()}catch(e){state.workspace=previous;throw e}return next},
+  addIdeas:items=>runtime.changeIdeas(ideas=>[...ideas,...items]),
+  useIdea:(id,taskId)=>runtime.changeIdeas(ideas=>ideas.map(i=>i.id===id?{...i,archived:true,taskId}:i)),
   snapshot:()=>state, busy:()=>Boolean(active||chatBusy), storageError:()=>storageError,recovered:()=>store.recovered,
   async handle(req,url,json){
    const route=url.pathname,method=req.method;

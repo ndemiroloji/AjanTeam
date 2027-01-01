@@ -3,6 +3,7 @@ import {validateScript} from './dist/shorts-domain.mjs';
 const text={type:'string'},number={type:'number'},list=items=>({type:'array',items});
 const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
 export const IDEA_SCHEMA=object({title:text,brief:text,kind:{type:'string',enum:['story','tutorial','list','explainer']}});
+export const IDEAS_SCHEMA=object({ideas:list(object({title:text,notes:text,kind:{type:'string',enum:['story','tutorial','list','explainer']}}))});
 export const SCRIPT_SCHEMA=object({title:text,hooks:list(text),scenes:list(object({start:number,end:number,narration:text,visual:text,onScreen:text,edit:text})),cta:text});
 export const PUBLISH_SCHEMA=object({titles:list(text),description:text,hashtags:list(text),pinnedComment:text,checklist:list(text),musicNotes:text,imagePrompts:list(text)});
 export const RETENTION_SCHEMA=object({approved:{type:'boolean'},summary:text,issues:list(text)});
