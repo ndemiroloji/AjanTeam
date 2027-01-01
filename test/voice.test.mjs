@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {createMediaProduction} from '../media-production.mjs';
+import {createTurkishVoice} from '../turkish-voice.mjs';
+import {voicedTask,voiceReady,publishDescription,packageMarkdown,AI_VOICE_NOTE} from '../dist/shorts-domain.mjs';
+await mkdir(new URL('../outputs',import.meta.url),{recursive:true});
+function wav(){const b=Buffer.alloc(44+48000);b.write('RIFF');b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(24000,24);b.writeUInt32LE(48000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(48000,40);return b}
+const make=()=>({id:'tr-1',language:'Türkçe',duration:15,publish:{description:'Açıklama.'},outputs:{publish:'Açıklama.'},script:{voiceover:'Işık söndü. Şarkı bitti.',scenes:[{start:0,end:7,narration:'Işık söndü.'},{start:7,end:15,narration:'Şarkı bitti.'}]}});
+const segments=[{start:0,end:.4},{start:.4,end:1}];
+test('Türkçe ses sahne sahne okunur, sahne süreleri sese göre ayarlanır',async()=>{const root=await mkdtemp(new URL('../outputs/voice-test-',import.meta.url));try{let got;const t=make(),narrator={available:()=>true,speak:async o=>{got=o;await writeFile(o.output,wav());return {duration:1,segments}}},m=createMediaProduction({root,runtime:{},localVoice:true,narrator,synthesize:()=>{throw Error('Windows sesi çağrılmamalı')}});
+ t.voice=await m.speak(t,undefined,{sid:6});assert.deepEqual(got.texts,['Işık söndü.','Şarkı bitti.']);assert.equal(got.sid,6);assert.equal(t.voice.model,'supertonic-3');
+ const v=voicedTask(t);assert.equal(v.duration,1);assert.deepEqual(v.script.scenes.map(s=>[s.start,s.end]),[[0,.4],[.4,1]]);assert.equal(t.script.scenes[0].end,7,'kayıtlı senaryo değişmez')}finally{await rm(root,{recursive:true,force:true})}});
+test('motor yoksa veya dil Türkçe değilse Windows sesi kullanılır',async()=>{const root=await mkdtemp(new URL('../outputs/voice-test-',import.meta.url));try{for(const [available,language] of [[false,'Türkçe'],[true,'İngilizce']]){const m=createMediaProduction({root,runtime:{},localVoice:true,narrator:{available:()=>available,speak:()=>{throw Error('çağrılmamalı')}},synthesize:async({output})=>writeFile(output,wav())});assert.equal((await m.speak({...make(),language})).model,'windows-local')}}finally{await rm(root,{recursive:true,force:true})}assert.equal(createTurkishVoice({directory:'Z:/yok'}).available(),false)});
+test('senaryo değişince eski ses kullanılmaz; yapay ses notu yalnız yapay seste eklenir',()=>{const t=make();assert.equal(publishDescription(t),'Açıklama.');t.voice={status:'Hazır',model:'supertonic-3',text:t.script.voiceover,segments};assert.ok(publishDescription(t).endsWith(AI_VOICE_NOTE));assert.ok(packageMarkdown(t).includes(AI_VOICE_NOTE));t.script.voiceover='Başka metin.';assert.equal(voiceReady(t),false);assert.equal(voicedTask(t),t);assert.equal(publishDescription(t),'Açıklama.');t.voice={status:'Hazır',model:'windows-local'};assert.equal(voiceReady(t),true);assert.equal(voicedTask(t),t)});

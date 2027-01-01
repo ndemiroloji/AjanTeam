@@ -63,9 +63,37 @@ function letter(ctx,time){
  const lift=Math.sin(time*1.2)*10;box(ctx,-190,-90,380,240,8,'#d9c39a');ctx.save();ctx.translate(0,-38-lift);box(ctx,-150,-125,300,210,5,'#fbf3df');ctx.fillStyle='#7c7f95';for(let i=0;i<6;i++)ctx.fillRect(-122,-94+i*27,i%3===2?150:242,5);ctx.restore();
  shape(ctx,[[-190,-20],[0,82],[190,-20],[190,150],[-190,150]],'#ead6ac');shape(ctx,[[-190,150],[0,42],[190,150]],'#e0c898');box(ctx,118,82,52,50,3,'#a8323a','#f3ead8');label(ctx,'PTT',144,114,18,'#f3ead8');
 }
+function lacePhone(ctx,time){
+ box(ctx,-215,150,430,26,8,'#6f4528');for(const x of [-185,165])box(ctx,x,172,20,62,4,'#55331d');
+ rotaryPhone(ctx,time*.12);
+ ctx.fillStyle='#fbf6ea';ctx.beginPath();ctx.moveTo(-150,-128);ctx.quadraticCurveTo(0,-160,150,-128);ctx.lineTo(128,-20);for(let i=0;i<8;i++){const x=128-i*32;ctx.quadraticCurveTo(x-16,18+(i%2)*14,x-32,-20)}ctx.closePath();ctx.fill();
+ for(let r=0;r<2;r++)for(let i=0;i<6;i++)disc(ctx,-100+i*40,-98+r*44,9,'#d9ccb4');
+}
+function soup(ctx,time){
+ box(ctx,-245,110,490,30,8,'#8b5a35');for(let i=0;i<10;i++)box(ctx,-245+i*49,110,49,52,2,i%2?'#f3ead8':'#b8433f');
+ ctx.fillStyle='#f3ead8';ctx.beginPath();ctx.ellipse(-20,15,150,100,0,0,Math.PI);ctx.fill();box(ctx,-75,100,110,16,6,'#d9ccb4');
+ ctx.fillStyle='#d9ccb4';ctx.beginPath();ctx.ellipse(-20,15,150,34,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d2733a';ctx.beginPath();ctx.ellipse(-20,18,130,25,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#b9bcc2';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(60,15);ctx.lineTo(170,-85);ctx.stroke();
+ ctx.strokeStyle='#ffffff66';ctx.lineWidth=9;for(let i=0;i<3;i++){ctx.beginPath();for(let k=0;k<=12;k++){const x=-80+i*55+Math.sin(k*.6+time*2.4+i)*13,y=-20-k*12;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+ shape(ctx,[[165,110],[238,110],[225,48],[178,48]],'#c9874a');
+}
+function slippers(ctx,time){
+ box(ctx,-230,110,460,55,10,'#7c4b2f');for(let i=0;i<9;i++)box(ctx,-215+i*50,122,28,30,3,'#a06a44');
+ for(const side of [-1,1]){const hop=Math.max(0,Math.sin(time*3+side))*18;ctx.save();ctx.translate(side*95,40-hop);ctx.rotate(side*-.16);ctx.fillStyle='#4a2d1b';ctx.beginPath();ctx.ellipse(0,20,55,105,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d9b574';ctx.beginPath();ctx.ellipse(0,18,43,90,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a8323a';ctx.beginPath();ctx.ellipse(0,-32,62,62,0,Math.PI*.95,Math.PI*2.05);ctx.lineTo(58,2);ctx.lineTo(-58,2);ctx.closePath();ctx.fill();disc(ctx,0,-48,15,'#f3ead8');ctx.restore()}
+}
+function calendar(ctx,time){
+ box(ctx,-135,-185,270,360,10,'#efe3cf','#6f4528',6);box(ctx,-135,-185,270,74,10,'#a8323a');label(ctx,'YILLAR',0,-134,40,'#f3ead8');
+ const step=time*1.1,year=1984+Math.floor(step)%12,turn=step%1;label(ctx,String(year),0,50,92,'#3f2a1e');
+ for(let i=0;i<5;i++)box(ctx,-100+i*43,100,30,24,3,'#d9c39a');
+ ctx.save();ctx.globalAlpha*=1-turn;ctx.translate(turn*150,turn*130);ctx.rotate(turn*.9);box(ctx,-118,-100,236,255,5,'#fbf3df');label(ctx,String(1984+(Math.floor(step)+11)%12),0,50,92,'#3f2a1e');ctx.restore();disc(ctx,0,-198,11,'#b9bcc2');
+}
 // Sıra önemlidir: daha özel anahtar kelimeler önce gelir. Tam sözcük başı aranır ("kapı" ≠ "kapanış").
 const start='(?<![\\p{L}\\p{N}])';
 const PROPS=[
+ ['lacePhone','dantel',lacePhone],
+ ['soup','çorba|sofra|kaşık',soup],
+ ['slippers','terlik|ayakkabı',slippers],
+ ['calendar','takvim|yıllar geç',calendar],
  ['tubeTV','televizyon|tv(?![\\p{L}])|ekran başı|dizi izle|haber bülteni',tubeTV],
  ['grocery','bakkal|veresiye|tezgâh|tezgah|kasiyer|terazi',grocery],
  ['shopWindow','vitrin|dükkân|dükkan|mağaza|oyuncakçı|çarşı',shopWindow],

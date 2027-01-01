@@ -1,0 +1,33 @@
+// Ayrı süreçte çalışır: motor çökse bile ofis sunucusu etkilenmez.
+// Girdi (stdin, JSON): {texts:[...], output, sid, speed, steps, gap, threads}. Çıktı (stdout, JSON): {rate,duration,segments:[{start,end}]}.
+// Hazır komut satırı aracı ş, ğ ve ı harflerini Windows kod sayfasında kaybettiği için kitaplık doğrudan UTF-8 ile çağrılır.
+import {dlopen,getRawPointer,toBuffer} from 'node:ffi';
+import {writeFileSync} from 'node:fs';
+import path from 'node:path';
+let raw='';for await(const chunk of process.stdin)raw+=chunk;
+const {texts,output,sid=0,speed=1,steps=8,gap=.25,threads=3}=JSON.parse(raw);
+if(!Array.isArray(texts)||!texts.length||texts.some(t=>typeof t!=='string'||!t.trim()))throw Error('Okunacak metin yok.');
+const engine=process.env.TURKISH_VOICE_DIR;process.chdir(path.join(engine,'model'));// Modeller göreli adla açılır; klasör yolundaki Türkçe harfler sorun olmaz.
+const keep=[],text=value=>{const b=Buffer.from(value+'\0','utf8');keep.push(b);return getRawPointer(b)};
+// c-api.h v2.0.4, 64 bit: SherpaOnnxOfflineTtsConfig 456 bayt, SherpaOnnxGenerationConfig 104 bayt.
+const config=Buffer.alloc(456);config.writeInt32LE(threads,56);config.writeBigUInt64LE(text('cpu'),64);
+['duration_predictor.int8.onnx','text_encoder.int8.onnx','vector_estimator.int8.onnx','vocoder.int8.onnx','tts.json','unicode_indexer.bin','voice.bin'].forEach((name,i)=>config.writeBigUInt64LE(text(name),368+i*8));
+config.writeInt32LE(1,432);config.writeFloatLE(.2,448);
+const generation=Buffer.alloc(104);generation.writeFloatLE(.2,0);generation.writeFloatLE(speed,4);generation.writeInt32LE(sid,8);generation.writeInt32LE(steps,40);generation.writeBigUInt64LE(text('{"lang":"tr"}'),48);
+dlopen(path.join(engine,'motor','onnxruntime.dll'));// Önce tam yoldan yüklenir ki System32 içindeki eski sürüm seçilmesin.
+const {functions:api}=dlopen(path.join(engine,'motor','sherpa-onnx-c-api.dll'),{
+ SherpaOnnxCreateOfflineTts:{arguments:['pointer'],return:'pointer'},
+ SherpaOnnxOfflineTtsGenerateWithConfig:{arguments:['pointer','pointer','pointer','pointer','pointer'],return:'pointer'},
+ SherpaOnnxDestroyOfflineTtsGeneratedAudio:{arguments:['pointer'],return:'void'}
+});
+const tts=api.SherpaOnnxCreateOfflineTts(getRawPointer(config));if(!tts)throw Error('Ses modeli açılamadı.');
+const parts=[];let rate=0;
+for(const item of texts){const audio=api.SherpaOnnxOfflineTtsGenerateWithConfig(tts,text(item.normalize('NFC')),getRawPointer(generation),0n,0n);if(!audio)throw Error('Ses üretilemedi.');
+ const head=toBuffer(audio,16,true),n=head.readInt32LE(8);rate=head.readInt32LE(12);if(n<1||rate<8000)throw Error('Ses boş geldi.');
+ const bytes=toBuffer(head.readBigUInt64LE(0),n*4,true);parts.push(new Float32Array(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+n*4)));api.SherpaOnnxDestroyOfflineTtsGeneratedAudio(audio)}
+// Baştaki ve sondaki sessizlik kırpılır, ses düzeyi eşitlenir, sahneler arasına sabit nefes payı konur.
+const trimmed=parts.map(p=>{let a=0,b=p.length;while(a<b&&Math.abs(p[a])<.01)a++;while(b>a&&Math.abs(p[b-1])<.01)b--;const pad=Math.round(rate*.04);return p.subarray(Math.max(0,a-pad),Math.min(p.length,b+pad))});
+let peak=.01;for(const p of trimmed)for(const v of p)peak=Math.max(peak,Math.abs(v));const gain=.89/peak,space=Math.round(rate*gap),total=trimmed.reduce((n,p)=>n+p.length+space,0);
+const wav=Buffer.alloc(44+total*2);wav.write('RIFF');wav.writeUInt32LE(36+total*2,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(rate,24);wav.writeUInt32LE(rate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(total*2,40);
+let at=0;const segments=trimmed.map(p=>{const start=at/rate;for(let i=0;i<p.length;i++)wav.writeInt16LE(Math.round(Math.max(-1,Math.min(1,p[i]*gain))*32767),44+(at+i)*2);at+=p.length+space;return {start,end:at/rate}});
+writeFileSync(output,wav);process.stdout.write(JSON.stringify({rate,duration:total/rate,segments}));

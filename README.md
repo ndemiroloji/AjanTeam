@@ -1,4 +1,4 @@
-# Ajans Team / Shorts Ofisi 4.7 — taşınabilir tam paket
+# Ajans Team / Shorts Ofisi 4.8 — taşınabilir tam paket
 
 ## Hemen başlat
 
@@ -21,7 +21,7 @@ Kayıtlar da devredildiği için bu ZIP'i alan kişi mevcut Shorts kayıtların�
 
 ## Ses ve video
 
-Seslendirme Windows'ta kurulu, uygun dildeki System.Speech sesini kullanır. Türkçe/İngilizce ses yoksa sessiz taslak üretir; düzenleyiciye ses dosyası eklenebilir. İşletim sisteminin ses paketleri bu ZIP'in içinde değildir. **Baslat.cmd --check** mevcut sesleri ve paket dosyalarını kontrol eder.
+Türkçe seslendirme **outputs/ses** klasöründeki sherpa-onnx 2.0.4 motoru ve Supertonic 3 modeliyle yerelde üretilir (motor: Apache-2.0, model: OpenRAIL-M). Bu dosyalar depoda yoktur: [motor](https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4) paketindeki `lib` DLL'leri **outputs/ses/motor**, [model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) dosyaları **outputs/ses/model** klasörüne konur. Bu klasör yoksa Windows'ta kurulu, uygun dildeki System.Speech sesi kullanılır. Türkçe/İngilizce ses yoksa sessiz taslak üretir; düzenleyiciye ses dosyası eklenebilir. İşletim sisteminin ses paketleri bu ZIP'in içinde değildir. **Baslat.cmd --check** mevcut sesleri ve paket dosyalarını kontrol eder.
 
 Video, tarayıcıdaki Canvas ile WebM olarak kaydedilir. Chrome veya Edge'de ofis sekmesi açık ve görünür kalmalıdır. Ses oynatma izni için sayfaya bir kez tıklamak gerekebilir. YouTube'a yükleme ve sonuç/analitik girişi manueldir. Özel yapay görüntü/video üretimi bağlı değildir.
 
